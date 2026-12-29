@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #14294b;
+  --color-navy-deep: #0b172b;
+  --color-navy-mid: #1c3661;
+  --color-rail-red: #b92142;
+  --color-rail-red-dark: #931833;
+  --color-cream: #f7f2eb;
+  --color-cream-soft: #efe8dd;
+  --color-cream-line: #d8cfc1;
+  --color-steel: #526075;
+  --color-steel-light: #8a97ab;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #f7f2eb;
+    color: #14294b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #f7f2eb;
+    color: #14294b;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 72px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b92142;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle engineering grid background for light editorial sections */
+.bg-cad-light {
+  background-image:
+    linear-gradient(to right, rgba(20, 41, 75, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 41, 75, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle engineering grid background for dark navy sections */
+.bg-cad-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Architectural diagonal hatch for disqualified tolerance band */
+.bg-hatch-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(185, 33, 66, 0.09),
+    rgba(185, 33, 66, 0.09) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Tabular numbers for industrial specs and scores */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b172b;
+}
+::-webkit-scrollbar-thumb {
+  background: #334a70;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b92142;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
